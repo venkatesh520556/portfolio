@@ -1,29 +1,46 @@
-import './App.css';
+// src/App.jsx
+import React from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
 
-function App() {
+import Nav from "./components/Nav";
+import Parallax from "./components/Parallax";
+import Particles from "./components/Particles";
+
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Skills from "./pages/Skills";
+import Projects from "./pages/Projects";
+import Snowfall from "./components/Snowfall";
+import SnowGlow from "./components/SnowGlow";
+import FogLayer from "./components/FogLayer"
+
+
+export default function App() {
+  const location = useLocation();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src="Octocat.png" className="App-logo" alt="logo" />
-        <p>
-          GitHub Codespaces <span className="heart">♥️</span> React
-        </p>
-        <p className="small">
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-        </p>
-      </header>
+    
+    <div className="min-h-screen bg-[#071421] text-white relative">
+      
+      <SnowGlow />
+      {/* <FogLayer /> */}
+      <Snowfall />
+      <Parallax />
+      <Particles density={90} />
+      <Nav />
+
+      <main className="px-6 pt-24">
+
+        <AnimatePresence mode="wait" initial={false}>
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/projects" element={<Projects />} />
+          </Routes>
+        </AnimatePresence>
+      </main>
     </div>
   );
 }
-
-export default App;
